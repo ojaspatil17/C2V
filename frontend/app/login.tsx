@@ -33,11 +33,20 @@ export default function Login() {
 
     setIsLoading(true);
     try {
-      await login(email.toLowerCase().trim(), password);
+      const userData = await login(email.toLowerCase().trim(), password);
       showMessage({
         message: 'Login successful!',
         type: 'success',
       });
+      
+      // Navigate based on user role immediately after login
+      setTimeout(() => {
+        if (userData && userData.role === 'customer') {
+          router.replace('/customer/home');
+        } else if (userData && userData.role === 'vendor') {
+          router.replace('/vendor/dashboard');
+        }
+      }, 100);
     } catch (error: any) {
       showMessage({
         message: error.message || 'Login failed',

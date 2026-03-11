@@ -36,11 +36,20 @@ export default function Register() {
 
     setIsLoading(true);
     try {
-      await register(name, email.toLowerCase().trim(), phone, password, role);
+      const userData = await register(name, email.toLowerCase().trim(), phone, password, role);
       showMessage({
         message: 'Registration successful!',
         type: 'success',
       });
+      
+      // Navigate based on user role immediately after registration
+      setTimeout(() => {
+        if (userData && userData.role === 'customer') {
+          router.replace('/customer/home');
+        } else if (userData && userData.role === 'vendor') {
+          router.replace('/vendor/dashboard');
+        }
+      }, 100);
     } catch (error: any) {
       showMessage({
         message: error.message || 'Registration failed',

@@ -15,8 +15,8 @@ interface User {
 interface AuthContextType {
   user: User | null;
   token: string | null;
-  login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, phone: string, password: string, role: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
+  register: (name: string, email: string, phone: string, password: string, role: string) => Promise<User>;
   logout: () => Promise<void>;
   isLoading: boolean;
 }
@@ -62,6 +62,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       setToken(access_token);
       setUser(userData);
+      
+      return userData;
     } catch (error: any) {
       throw new Error(error.response?.data?.detail || 'Login failed');
     }
@@ -84,6 +86,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       setToken(access_token);
       setUser(userData);
+      
+      return userData;
     } catch (error: any) {
       throw new Error(error.response?.data?.detail || 'Registration failed');
     }
